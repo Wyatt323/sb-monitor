@@ -1,0 +1,37 @@
+services:
+  sb-monitor:
+    image: ${SB_MONITOR_IMAGE:-wyatt323/sb-monitor:latest}
+    pull_policy: always
+    container_name: sb-monitor-app
+    restart: unless-stopped
+    ports:
+      - "3010:3010"
+    environment:
+      - NODE_ENV=production
+      - PORT=3010
+      - HOST=0.0.0.0
+      - DATABASE_PATH=/usr/src/app/data/sb-monitor.db
+      - RSS_URL=${RSS_URL:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3010}
+    volumes:
+      # 数据库持久化到 Compose 文件所在目录的 data/
+      - ./data:/usr/src/app/data
+      # 环境变量文件（可选）
+      # - ./.env:/usr/src/app/.env:ro
+    networks:
+      - sb_monitor_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  sb_monitor_network:
+    driver: bridge

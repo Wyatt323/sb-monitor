@@ -1,0 +1,85 @@
+# 生产环境 Docker Compose 配置
+services:
+  sb-monitor:
+    image: wyatt323/sb-monitor:latest
+    pull_policy: always
+    container_name: sb-monitor-app-prod
+    restart: unless-stopped
+    ports:
+      - "3010:3010"
+    environment:
+      - NODE_ENV=production
+      - PORT=3010
+      - HOST=0.0.0.0
+      - DATABASE_PATH=/usr/src/app/data/sb-monitor.db
+      - RSS_URL=${RSS_URL:-}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_WEBHOOK_URL=${TELEGRAM_WEBHOOK_URL}
+      - CORS_ORIGINS=${CORS_ORIGINS:-https://your-domain.com}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      # 数据库持久化到 Compose 文件所在目录的 data/
+      - ./data:/usr/src/app/data
+    networks:
+      - sb_monitor_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.5'
+
+  # 自动更新服务（可选）
+  watchtower:
+    image: containrrr/watchtower
+    container_name: nodeseeker-watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_POLL_INTERVAL=3600  # 每小时检查一次
+      - WATCHTOWER_INCLUDE_STOPPED=true
+      - WATCHTOWER_NOTIFICATIONS=email
+      - WATCHTOWER_NOTIFICATION_EMAIL_FROM=${WATCHTOWER_EMAIL_FROM}
+      - WATCHTOWER_NOTIFICATION_EMAIL_TO=${WATCHTOWER_EMAIL_TO}
+      - WATCHTOWER_NOTIFICATION_EMAIL_SERVER=${WATCHTOWER_EMAIL_SERVER}
+      - WATCHTOWER_NOTIFICATION_EMAIL_SERVER_PORT=${WATCHTOWER_EMAIL_PORT:-587}
+      - WATCHTOWER_NOTIFICATION_EMAIL_SERVER_USER=${WATCHTOWER_EMAIL_USER}
+      - WATCHTOWER_NOTIFICATION_EMAIL_SERVER_PASSWORD=${WATCHTOWER_EMAIL_PASSWORD}
+    command: sb-monitor-app-prod
+    networks:
+      - sb_monitor_network
+
+  # 可选：添加监控服务
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   container_name: nodeseeker-prometheus
+  #   restart: unless-stopped
+  #   ports:
+  #     - "9090:9090"
+  #   volumes:
+  #     - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  #     - prometheus_data:/prometheus
+  #   networks:
+  #     - sb_monitor_network
+
+networks:
+  sb_monitor_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

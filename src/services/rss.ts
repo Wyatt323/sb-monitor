@@ -230,11 +230,26 @@ export class RSSService {
     }
   }
 
+  private isHomepageUrl(link: string): boolean {
+    try {
+      const url = new URL(link);
+      return url.hostname === 'sb.sb' && (url.pathname === '/' || url.pathname === '');
+    } catch {
+      return false;
+    }
+  }
+
   /**
    * 清洗和格式化数据
    */
   private cleanAndFormatData(item: RSSItem): ParsedPost | null {
-    const postId = this.extractPostId(item.link);
+    const sourceUrl = item.link.trim();
+    if (!sourceUrl || this.isHomepageUrl(sourceUrl)) {
+      logger.warn("RSS 项目缺少有效文章链接，已跳过:", sourceUrl || item.title);
+      return null;
+    }
+
+    const postId = this.extractPostId(sourceUrl);
     if (!postId) {
       logger.warn("无法提取 post_id:", item.link);
       return null;
@@ -270,7 +285,7 @@ export class RSSService {
 
     return {
       post_id: postId,
-      source_url: item.link,
+      source_url: sourceUrl,
       title,
       memo,
       category,
@@ -320,6 +335,20 @@ export class RSSService {
 
         // 第二步：批量查询已存在的文章
         const existingPosts = this.dbService.getPostsByPostIds(postIds);
+
+        // RSS 可能在旧记录之后补全真实文章链接，及时修正历史首页链接。
+        for (const parsedPost of parsedPosts) {
+          const existingPost = existingPosts.get(parsedPost.post_id);
+          if (existingPost && parsedPost.source_url !== existingPost.source_url) {
+            this.dbService.updatePostSourceUrl(parsedPost.post_id, parsedPost.source_url);
+          } else if (!existingPost) {
+            const legacyPost = this.dbService.findHomepagePostByTitle(parsedPost.title);
+            if (legacyPost) {
+              this.dbService.updatePostSourceUrl(legacyPost.post_id, parsedPost.source_url);
+              existingPosts.set(parsedPost.post_id, legacyPost);
+            }
+          }
+        }
 
         // 第三步：筛选出需要创建的新文章
         const newPostsToCreate = parsedPosts.filter((parsedPost) => !existingPosts.has(parsedPost.post_id));

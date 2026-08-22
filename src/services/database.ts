@@ -316,6 +316,21 @@ export class DatabaseService {
     return postMap;
   }
 
+  updatePostSourceUrl(postId: number, sourceUrl: string): void {
+    if (!this.hasSourceUrlColumn() || !sourceUrl) return;
+    this.db.query(`UPDATE posts SET source_url = ? WHERE post_id = ?`).run(sourceUrl, postId);
+    this.clearCacheByPattern('posts');
+  }
+
+  findHomepagePostByTitle(title: string): Post | null {
+    if (!this.hasSourceUrlColumn()) return null;
+    return this.db.query(`
+      SELECT * FROM posts
+      WHERE title = ? AND (source_url = 'https://sb.sb/' OR source_url = 'https://sb.sb')
+      ORDER BY id DESC LIMIT 1
+    `).get(title) as Post | null;
+  }
+
   updatePostPushStatus(postId: number, pushStatus: number, subId?: number, pushDate?: string): void {
     const stmt = this.db.query(`
       UPDATE posts 

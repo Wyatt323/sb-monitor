@@ -16,6 +16,7 @@ import { telegramRoutes } from './routes/telegram';
 import { telegramPushRoutes } from './routes/telegramPush';
 import { telegramWebhookRoutes } from './routes/telegramWebhook';
 import { pageRoutes } from './routes/pages';
+import { miniAppRoutes } from './routes/miniApp';
 
 // 类型定义
 type Bindings = {}
@@ -34,6 +35,9 @@ app.use(renderer);
 // 静态文件服务
 app.use('/css/*', serveStatic({ root: './public' }));
 app.use('/js/*', serveStatic({ root: './public' }));
+app.use('/mini-app.html', serveStatic({ path: './public/mini-app.html' }));
+app.use('/css/mini-app.css', serveStatic({ path: './public/css/mini-app.css' }));
+app.use('/js/mini-app.js', serveStatic({ path: './public/js/mini-app.js' }));
 app.use('/images/*', serveStatic({ root: './public' }));
 app.use('/icons/*', serveStatic({ root: './public' }));
 app.use('/manifest.json', serveStatic({ path: './public/manifest.json' }));
@@ -426,6 +430,8 @@ app.post('/api/scheduler/rss/run', async (c) => {
 
 // 路由注册
 app.route('/auth', authRoutes);
+// Mini App 必须先于管理员 API 注册，避免被后台 Session 中间件拦截。
+app.route('/api/mini-app', miniAppRoutes);
 app.route('/api', apiRoutes);
 app.route('/telegram', telegramRoutes);
 app.route('/api/push', telegramPushRoutes);

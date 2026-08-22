@@ -196,6 +196,18 @@ export class TelegramWebhookService extends TelegramBaseService {
     }
   }
 
+  async setChatMenuButton(url: string): Promise<boolean> {
+    try {
+      await this.bot.api.setChatMenuButton({
+        menu_button: { type: 'web_app', text: '关键词管理', web_app: { url } },
+      });
+      return true;
+    } catch (error) {
+      logger.error('设置 Mini App 菜单按钮失败:', error);
+      return false;
+    }
+  }
+
   private async handleStartCommand(ctx: Context): Promise<void> {
     const chatId = this.getChatId(ctx);
     if (!chatId) return;

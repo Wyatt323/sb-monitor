@@ -51,3 +51,5 @@ pageRoutes.get('/login', async (c) => {
 pageRoutes.get('/dashboard', async (c) => {
   return c.redirect('/');
 });
+
+pageRoutes.get('/mini-app', async (c) => c.html(await Bun.file('./public/mini-app.html').text()));

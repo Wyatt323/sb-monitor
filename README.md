@@ -9,6 +9,7 @@
 - 支持 AND、OR、正则表达式规则
 - Web 控制台管理订阅和 RSS 配置
 - Telegram 多用户独立推送
+- Telegram Mini App：无需白名单即可管理自己的关键词
 - SQLite 数据持久化
 - 保留 RSS 原始文章链接，兼容没有统一数字帖子 ID 的论坛
 
@@ -22,6 +23,19 @@ curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/Wyatt323/sb-m
 mkdir -p data
 docker compose up -d
 ```
+
+### Telegram Mini App
+
+Mini App 地址为 `https://你的域名/mini-app`，必须使用 HTTPS。配置 Bot Token 后，用管理员 Session 调用以下接口设置 Bot 菜单按钮：
+
+```bash
+curl -X POST https://你的域名/api/webhook/setup-mini-app \
+  -H 'Authorization: Bearer 管理员SessionID' \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://你的域名/mini-app"}'
+```
+
+用户从 Telegram Bot 菜单打开 Mini App 后，可以添加和删除自己的关键词，不需要加入管理员白名单。服务端使用 Telegram Bot Token 校验 `initData`，每个用户只能访问自己的规则。
 
 访问 `http://服务器IP:3010`，首次创建管理员后，在“设置 -> RSS 配置”中填入 sb.sb 实际 RSS 地址，点击“测试连接”，然后保存。
 

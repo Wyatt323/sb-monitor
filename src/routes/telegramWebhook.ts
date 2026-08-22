@@ -204,6 +204,25 @@ telegramWebhookRoutes.post('/setup', createValidationMiddleware(setupWebhookSche
   }
 });
 
+// 设置 Telegram Bot 菜单中的 Mini App 按钮
+telegramWebhookRoutes.post('/setup-mini-app', async (c) => {
+  try {
+    const body = await c.req.json();
+    const url = new URL(String(body.url || ''));
+    if (url.protocol !== 'https:') return c.json(createErrorResponse('Mini App 地址必须使用 HTTPS'), 400);
+    const dbService = c.get('dbService');
+    const config = dbService.getBaseConfig();
+    if (!config?.bot_token) return c.json(createErrorResponse('请先配置 Bot Token'), 400);
+    const telegramService = new TelegramWebhookService(dbService, config.bot_token);
+    const result = await telegramService.setChatMenuButton(url.toString());
+    return result
+      ? c.json(createSuccessResponse({ url: url.toString() }, 'Mini App 菜单按钮设置成功'))
+      : c.json(createErrorResponse('Mini App 菜单按钮设置失败'), 400);
+  } catch (error) {
+    return c.json(createErrorResponse(`设置 Mini App 失败: ${error}`), 400);
+  }
+});
+
 // 测试 Bot 连接
 telegramWebhookRoutes.post('/test-connection', async (c) => {
   try {

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08131f" />
+  <title>SB Monitor</title>
+  <link rel="stylesheet" href="/css/mini-app.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark"><span>SB</span></div>
+      <div>
+        <p class="eyebrow">PERSONAL MONITOR</p>
+        <h1>SB Monitor</h1>
+      </div>
+      <button id="closeButton" class="icon-button" aria-label="关闭">×</button>
+    </header>
+
+    <section class="welcome-panel">
+      <div class="welcome-copy">
+        <p class="muted">你好，</p>
+        <h2 id="userName">Telegram 用户</h2>
+        <p class="welcome-hint">添加你关心的关键词，命中后会收到提醒。</p>
+      </div>
+      <div class="signal-orbit"><span></span><i>⌁</i></div>
+    </section>
+
+    <section class="add-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">WATCHLIST</p><h3>添加关键词</h3></div>
+        <button id="helpButton" class="help-button" aria-label="查看说明">?</button>
+      </div>
+      <form id="keywordForm" class="keyword-form">
+        <input id="keywordInput" type="text" maxlength="100" placeholder="例如：新人、优惠、搬瓦工" autocomplete="off" />
+        <button id="addButton" type="submit"><span>+</span> 添加</button>
+      </form>
+      <p id="formMessage" class="form-message" role="status"></p>
+    </section>
+
+    <section class="list-section">
+      <div class="section-heading list-heading">
+        <div><p class="eyebrow">YOUR KEYWORDS</p><h3>正在监听 <span id="countBadge">0</span></h3></div>
+        <span class="live-dot"><i></i>实时</span>
+      </div>
+      <div id="keywordList" class="keyword-list"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">⌁</div>
+        <h4>还没有关键词</h4>
+        <p>添加一个关键词，开始监听烧饼论坛的新动态。</p>
+      </div>
+    </section>
+
+    <footer><span>SB Monitor</span><span>·</span><span>仅显示你的个人规则</span></footer>
+  </main>
+  <div id="toast" class="toast" role="alert"></div>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/js/mini-app.js"></script>
+</body>
+</html>

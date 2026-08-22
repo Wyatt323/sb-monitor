@@ -40,7 +40,7 @@ export class TelegramWebhookService extends TelegramBaseService {
   private async requirePermission(ctx: Context): Promise<string | null> {
     const chatId = this.getChatId(ctx);
     if (!chatId || !this.dbService.isTelegramIdAllowed(chatId)) {
-      await ctx.reply('❌ 您的 Telegram ID 不在管理员白名单中。可发送 /getme 查看自己的 ID。');
+      await ctx.reply('❌ 您不在管理员白名单中。请点击 Bot 菜单中的“关键词管理”，使用 Mini App 添加属于自己的关键词。');
       return null;
     }
     return chatId;
@@ -93,7 +93,7 @@ export class TelegramWebhookService extends TelegramBaseService {
       if (!ctx.message.text.startsWith('/')) {
         await ctx.reply(this.checkUserPermission(ctx)
           ? '请使用命令与我交互。发送 /help 查看命令。'
-          : '❌ 您不在白名单中。发送 /getme 查看自己的 Telegram ID。');
+          : '❌ 您不在管理员白名单中，请使用 Bot 菜单中的“关键词管理”打开 Mini App 添加关键词。');
       }
     });
   }
@@ -212,7 +212,7 @@ export class TelegramWebhookService extends TelegramBaseService {
     const chatId = this.getChatId(ctx);
     if (!chatId) return;
     if (!this.dbService.isTelegramIdAllowed(chatId)) {
-      await ctx.reply(`❌ 您未获授权。\n\n您的 Telegram ID：${chatId}\n请让管理员将它加入网页配置中的“允许的 Telegram ID”。`);
+      await ctx.reply(`❌ 您不在管理员白名单中。\n\n您的 Telegram ID：${chatId}\n请点击 Bot 菜单中的“关键词管理”，使用 Mini App 添加属于自己的关键词。`);
       return;
     }
     const user = ctx.from;
@@ -282,8 +282,8 @@ export class TelegramWebhookService extends TelegramBaseService {
   private async handlePostCommand(ctx: Context): Promise<void> {
     const posts = this.dbService.getRecentPosts(10);
     const text = posts.map((post, index) => {
-      const url = post.source_url && !/nodeseek\.com/i.test(post.source_url) ? post.source_url : 'https://sb.sb/';
-      return `${index + 1}. [${post.title.replace(/[\[\]()]/g, '')}](${url})`;
+      const url = post.source_url && !/nodeseek\.com/i.test(post.source_url) && !/^https?:\/\/(?:www\.)?sb\.sb\/?$/i.test(post.source_url) ? post.source_url : '';
+      return url ? `${index + 1}. [${post.title.replace(/[\[\]()]/g, '')}](${url})` : `${index + 1}. ${post.title.replace(/[\[\]()]/g, '')}`;
     }).join('\n');
     await ctx.reply(text ? `📰 最近 10 条文章\n\n${text}` : '📝 暂无文章。', { parse_mode: 'Markdown' });
   }

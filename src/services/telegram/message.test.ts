@@ -22,11 +22,10 @@ describe('Telegram post message formatting', () => {
     const subscription: KeywordSub = { keyword1: '家宽' };
     const message = buildTelegramPostMessage(post, subscription);
 
-    expect(message.postUrl).toBe('https://sb.sb/');
+    expect(message.postUrl).toBeUndefined();
     expect(message.text).toBe(
       '🔔 <b>标题：</b> 出一台 &lt;动态&gt; &amp; 家宽\n\n' +
-      '📌 <b>匹配：</b> 家宽\n\n' +
-      '🔗 <a href="https://sb.sb/">点击查看原帖 →</a>',
+      '📌 <b>匹配：</b> 家宽',
     );
     expect(message.text).not.toContain('<u>');
   });

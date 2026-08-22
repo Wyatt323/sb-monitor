@@ -3,7 +3,7 @@ import type { Post, KeywordSub } from '../../types';
 
 export interface TelegramPostMessage {
   text: string;
-  postUrl: string;
+  postUrl?: string;
 }
 
 export function escapeTelegramHtml(value: string): string {
@@ -14,8 +14,8 @@ export function escapeTelegramHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-export function buildPostUrl(postId: number, sourceUrl?: string): string {
-  if (!sourceUrl || /nodeseek\.com/i.test(sourceUrl)) return 'https://sb.sb/';
+export function buildPostUrl(postId: number, sourceUrl?: string): string | undefined {
+  if (!sourceUrl || /nodeseek\.com/i.test(sourceUrl) || /^https?:\/\/(?:www\.)?sb\.sb\/?$/i.test(sourceUrl)) return undefined;
   return sourceUrl;
 }
 
@@ -42,14 +42,14 @@ export function buildTelegramPostMessage(post: Post, subscription: KeywordSub): 
   const postUrl = buildPostUrl(post.post_id, post.source_url);
   const title = escapeTelegramHtml(post.title.trim());
   const matchedRule = escapeTelegramHtml(formatMatchedRule(subscription));
-  const escapedUrl = escapeTelegramHtml(postUrl);
+  const escapedUrl = postUrl ? escapeTelegramHtml(postUrl) : '';
 
   return {
     postUrl,
     text: [
       `🔔 <b>标题：</b> ${title}`,
       `📌 <b>匹配：</b> ${matchedRule}`,
-      `🔗 <a href="${escapedUrl}">点击查看原帖 →</a>`,
+      ...(escapedUrl ? [`🔗 <a href="${escapedUrl}">点击查看原帖 →</a>`] : []),
     ].join('\n\n'),
   };
 }

@@ -22,12 +22,14 @@ export class TelegramPushService extends TelegramBaseService {
     try {
       await this.bot.api.sendMessage(chatId, message.text, {
         parse_mode: 'HTML',
-        link_preview_options: {
-          is_disabled: false,
-          url: message.postUrl,
-          prefer_small_media: true,
-          show_above_text: false,
-        },
+        ...(message.postUrl ? {
+          link_preview_options: {
+            is_disabled: false,
+            url: message.postUrl,
+            prefer_small_media: true,
+            show_above_text: false,
+          },
+        } : {}),
       });
       return true;
     } catch (error) {

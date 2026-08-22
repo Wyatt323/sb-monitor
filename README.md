@@ -44,7 +44,7 @@ bun test
 bun run build
 ```
 
-# NodeSeeker Docker 多用户版
+# SB Monitor Docker 多用户版
 
 [![Docker Build](https://github.com/Wyatt323/nodeseeker-docker/actions/workflows/docker-build.yml/badge.svg)](https://github.com/Wyatt323/nodeseeker-docker/actions/workflows/docker-build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

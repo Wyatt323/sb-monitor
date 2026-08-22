@@ -7,7 +7,7 @@ interface LayoutProps {
 }
 
 export const Layout: FC<PropsWithChildren<LayoutProps>> = ({
-  title = "NodeSeek RSS 监控",
+  title = "SB Monitor RSS 监控",
   description,
   scriptSrc,
   children,

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'bun:test'
 
-describe('NodeSeeker Application', () => {
+describe('SB Monitor Application', () => {
   it('should have a working test environment', () => {
     expect(true).toBe(true)
   })

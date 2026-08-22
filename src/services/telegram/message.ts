@@ -15,7 +15,8 @@ export function escapeTelegramHtml(value: string): string {
 }
 
 export function buildPostUrl(postId: number, sourceUrl?: string): string {
-  return sourceUrl || `https://www.nodeseek.com/post-${postId}-1`;
+  if (!sourceUrl || /nodeseek\.com/i.test(sourceUrl)) return 'https://sb.sb/';
+  return sourceUrl;
 }
 
 export function formatMatchedRule(subscription: KeywordSub): string {

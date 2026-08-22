@@ -8,8 +8,8 @@ interface ErrorPageProps {
 export const ErrorPage: FC<ErrorPageProps> = ({ message }) => {
   return (
     <Layout 
-      title="错误 -NodeSeeker"
-      description="NodeSeeker错误页面"
+      title="错误 - SB Monitor"
+      description="SB Monitor 错误页面"
     >
       <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); padding: 20px;">
         <div style="width: 100%; max-width: 500px; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 32px; text-align: center;">

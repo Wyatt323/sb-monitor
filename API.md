@@ -1,4 +1,4 @@
-# NodeSeeker API 文档
+# SB Monitor API 文档
 
 ## 基础信息
 
@@ -603,7 +603,7 @@ async function addSubscription(keywords) {
 ```python
 import requests
 
-class NodeSeekerAPI:
+class SBMonitorAPI:
     def __init__(self, base_url='http://localhost:3010'):
         self.base_url = base_url
         self.token = None
@@ -646,7 +646,7 @@ class NodeSeekerAPI:
         return response.json()
 
 # 使用示例
-api = NodeSeekerAPI()
+api = SBMonitorAPI()
 api.login('admin', 'password123')
 posts = api.get_posts(page=1, limit=10)
 ```

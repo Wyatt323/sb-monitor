@@ -972,7 +972,7 @@ document.addEventListener("DOMContentLoaded", function () {
         Toast.info("连接成功，正在发送测试消息...");
         const testResult = await apiRequest("/api/push/test-send", {
           method: "POST",
-          body: JSON.stringify({ message: "📡 NodeSeeker 推送测试" }),
+          body: JSON.stringify({ message: "📡 SB Monitor 推送测试" }),
         });
         if (testResult?.success) {
           Toast.success("连接测试成功，测试消息已发送");

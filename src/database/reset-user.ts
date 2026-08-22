@@ -15,7 +15,7 @@ function question(rl: readline.Interface, query: string): Promise<string> {
 
 async function resetUser() {
   console.log('=====================================');
-  console.log('      NodeSeeker 用户重置工具       ');
+  console.log('      SB Monitor 用户重置工具       ');
   console.log('=====================================\n');
 
   const db = createDatabaseConnection();

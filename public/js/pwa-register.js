@@ -1,5 +1,5 @@
 /**
- * NodeSeeker PWA 注册脚本
+ * SB Monitor PWA 注册脚本
  * 处理 Service Worker 注册和 PWA 安装提示
  */
 
@@ -319,7 +319,7 @@
         }
 
         // 暴露 PWA API 到全局
-        window.NodeSeekerPWA = {
+        window.SBMonitorPWA = {
             state: PWAState,
             checkForUpdate,
             requestNotificationPermission,

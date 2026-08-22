@@ -1,16 +1,16 @@
-# NodeSeeker Docker 部署指南
+# SB Monitor Docker 部署指南
 
-> 本多用户版本基于 [ljnchn/nodeseeker-docker](https://github.com/ljnchn/nodeseeker-docker) 优化。
+> 本多用户版本基于 [ljnchn/sb-monitor-docker](https://github.com/ljnchn/sb-monitor-docker) 优化。
 
 ## 最简部署
 
 只需创建一个目录并下载 `docker-compose.yml`，无需克隆仓库，也不会在部署服务器本地构建镜像。
 
 ```bash
-mkdir -p nodeseeker
-cd nodeseeker
+mkdir -p sb-monitor
+cd sb-monitor
 curl -fsSL -o docker-compose.yml \
-  https://raw.githubusercontent.com/Wyatt323/nodeseeker-docker/main/docker-compose.yml
+  https://raw.githubusercontent.com/Wyatt323/sb-monitor-docker/main/docker-compose.yml
 mkdir -p data
 docker compose up -d
 ```
@@ -18,7 +18,7 @@ docker compose up -d
 Compose 会自动拉取：
 
 ```text
-wyatt323/nodeseeker:latest
+wyatt323/sb-monitor:latest
 ```
 
 访问：
@@ -34,7 +34,7 @@ http://服务器IP:3010
 数据库位于部署目录：
 
 ```text
-./data/nodeseeker.db
+./data/sb-monitor.db
 ```
 
 Compose 挂载关系：
@@ -49,7 +49,7 @@ volumes:
 ## 更新镜像
 
 ```bash
-cd nodeseeker
+cd sb-monitor
 docker compose pull
 docker compose up -d
 ```
@@ -63,10 +63,10 @@ docker compose up -d
 docker compose ps
 
 # 查看日志
-docker compose logs -f nodeseeker
+docker compose logs -f sb-monitor
 
 # 重启
-docker compose restart nodeseeker
+docker compose restart sb-monitor
 
 # 停止并删除容器（保留 ./data）
 docker compose down
@@ -82,9 +82,9 @@ curl http://127.0.0.1:3010/health
 建议在停止容器后备份 SQLite 数据：
 
 ```bash
-docker compose stop nodeseeker
-tar czf nodeseeker-data-$(date +%Y%m%d-%H%M%S).tar.gz data/
-docker compose start nodeseeker
+docker compose stop sb-monitor
+tar czf sb-monitor-data-$(date +%Y%m%d-%H%M%S).tar.gz data/
+docker compose start sb-monitor
 ```
 
 ### 恢复
@@ -93,7 +93,7 @@ docker compose start nodeseeker
 docker compose down
 rm -rf data
 mkdir -p data
-tar xzf nodeseeker-data-YYYYMMDD-HHMMSS.tar.gz
+tar xzf sb-monitor-data-YYYYMMDD-HHMMSS.tar.gz
 docker compose up -d
 ```
 
@@ -114,7 +114,7 @@ Bot Token、Telegram 用户白名单和 RSS 设置推荐通过网页控制台管
 ### 容器无法启动
 
 ```bash
-docker compose logs nodeseeker
+docker compose logs sb-monitor
 ```
 
 ### 数据目录权限问题
@@ -133,5 +133,5 @@ docker compose config --images
 应输出：
 
 ```text
-wyatt323/nodeseeker:latest
+wyatt323/sb-monitor:latest
 ```

@@ -495,7 +495,7 @@ apiRoutes.post('/telegram/test', async (c) => {
 
         // 如果有绑定的 chat_id，发送测试消息
         if (config.chat_id) {
-            const testMessage = `🤖 **NodeSeek RSS Bot 测试消息**\n\n⏰ **时间:** ${new Date().toLocaleString('zh-CN')}\n✅ Bot 连接正常`;
+            const testMessage = `🤖 **SB Monitor RSS Bot 测试消息**\n\n⏰ **时间:** ${new Date().toLocaleString('zh-CN')}\n✅ Bot 连接正常`;
             const sendResult = await telegramService.sendMessage(config.chat_id, testMessage);
             
             return c.json(createSuccessResponse({

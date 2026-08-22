@@ -1,8 +1,8 @@
-# NodeSeeker 样式规范
+# SB Monitor 样式规范
 
 ## 概述
 
-NodeSeeker 采用统一的 Apple 风格设计系统，包含一致的配色、圆角、阴影和交互效果。
+SB Monitor 采用统一的 Apple 风格设计系统，包含一致的配色、圆角、阴影和交互效果。
 
 ## 设计原则
 

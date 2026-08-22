@@ -51,15 +51,15 @@ ghcr.io/{username}/{repository}:latest
 
 ```bash
 # 拉取最新镜像
-docker pull ghcr.io/{username}/nodeseeker-docker:latest
+docker pull ghcr.io/{username}/sb-monitor-docker:latest
 
 # 运行容器
 docker run -d \
-  --name nodeseeker \
+  --name sb-monitor \
   -p 3010:3010 \
   -v ./data:/app/data \
   -e JWT_SECRET=your-secret-key \
-  ghcr.io/{username}/nodeseeker-docker:latest
+  ghcr.io/{username}/sb-monitor-docker:latest
 ```
 
 ### ⚡ 性能优化

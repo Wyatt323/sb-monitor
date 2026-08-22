@@ -2,7 +2,7 @@
 
 ## Overview
 
-NodeSeeker Docker is a Bun + Hono.js + SQLite RSS monitoring and Telegram push notification system for the NodeSeek community forum. Single fullstack application (not a monorepo).
+SB Monitor Docker is a Bun + Hono.js + SQLite RSS monitoring and Telegram push notification system for the NodeSeek community forum. Single fullstack application (not a monorepo).
 
 ## Runtime
 

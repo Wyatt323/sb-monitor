@@ -1,7 +1,7 @@
 {
-    "name": "NodeSeeker",
-    "short_name": "NodeSeeker",
-    "description": "NodeSeeker RSS 监控",
+    "name": "SB Monitor",
+    "short_name": "SB Monitor",
+    "description": "SB Monitor RSS 监控",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#0f172a",

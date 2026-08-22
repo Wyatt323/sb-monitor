@@ -1,11 +1,11 @@
 /**
- * NodeSeeker PWA Service Worker
+ * SB Monitor PWA Service Worker
  * 提供离线缓存和后台同步功能
  */
 
-const CACHE_NAME = 'nodeseeker-v1';
-const STATIC_CACHE = 'nodeseeker-static-v1';
-const DYNAMIC_CACHE = 'nodeseeker-dynamic-v1';
+const CACHE_NAME = 'sb-monitor-v1';
+const STATIC_CACHE = 'sb-monitor-static-v1';
+const DYNAMIC_CACHE = 'sb-monitor-dynamic-v1';
 
 // 预缓存的核心静态资源
 const STATIC_ASSETS = [
@@ -201,7 +201,7 @@ self.addEventListener('fetch', (event) => {
                         }
                         // 如果没有缓存首页，返回简单的离线消息
                         return new Response(
-                            '<html><body style="display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-family:sans-serif;background:#0f172a;color:#e2e8f0;"><div style="text-align:center;"><h1>📡 NodeSeeker</h1><p>当前处于离线状态</p><p>请检查网络连接后重试</p></div></body></html>',
+                            '<html><body style="display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-family:sans-serif;background:#0f172a;color:#e2e8f0;"><div style="text-align:center;"><h1>📡 SB Monitor</h1><p>当前处于离线状态</p><p>请检查网络连接后重试</p></div></body></html>',
                             { headers: { 'Content-Type': 'text/html' } }
                         );
                     });
@@ -237,15 +237,15 @@ self.addEventListener('push', (event) => {
     try {
         data = event.data ? event.data.json() : {};
     } catch (e) {
-        data = { title: 'NodeSeeker 通知', body: event.data ? event.data.text() : '' };
+        data = { title: 'SB Monitor 通知', body: event.data ? event.data.text() : '' };
     }
     
-    const title = data.title || 'NodeSeeker';
+    const title = data.title || 'SB Monitor';
     const options = {
         body: data.body || '您有新的 RSS 更新',
         icon: '/icons/icon-192x192.png',
         badge: '/icons/icon-72x72.png',
-        tag: data.tag || 'nodeseeker-notification',
+        tag: data.tag || 'sb-monitor-notification',
         requireInteraction: data.requireInteraction || false,
         actions: data.actions || [
             { action: 'open', title: '查看' },

@@ -123,7 +123,7 @@ export const telegramUserSchema = z.object({
 export const rssConfigSchema = z.object({
     url: z.string().url('RSS URL格式不正确'),
     timeout: z.number().int().min(1000).max(60000).default(10000),
-    userAgent: z.string().min(1).default('NodeSeeker-Bot/1.0'),
+    userAgent: z.string().min(1).default('SB-Monitor-Bot/1.0'),
 });
 
 // 推送状态更新验证 Schema

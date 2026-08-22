@@ -4,8 +4,8 @@ import { Layout } from "./Layout";
 export const InitPage: FC = () => {
   return (
     <Layout
-      title="NodeSeeker - 初始化"
-      description="NodeSeeker初始化设置页面"
+      title="SB Monitor - 初始化"
+      description="SB Monitor 初始化设置页面"
       scriptSrc="/js/init.js"
     >
       <div class="home-container">
@@ -13,7 +13,7 @@ export const InitPage: FC = () => {
         <header class="home-header">
           <a href="/" class="header-logo">
             <span class="logo-icon">📡</span>
-            <span class="logo-text">NodeSeeker</span>
+            <span class="logo-text">SB Monitor</span>
           </a>
         </header>
 
@@ -23,7 +23,7 @@ export const InitPage: FC = () => {
             <div style="text-align: center; margin-bottom: 24px;">
               <div style="font-size: 48px; margin-bottom: 12px;">📡</div>
               <h2 style="font-size: 20px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">
-                欢迎使用 NodeSeeker
+                欢迎使用 SB Monitor
               </h2>
               <p style="font-size: 14px; color: var(--text-muted);">
                 首次使用需要创建管理员账号

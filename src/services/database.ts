@@ -217,7 +217,7 @@ export class DatabaseService {
 
     const result = stmt.get(
       post.post_id,
-      post.source_url || 'https://sb.sb/',
+      post.source_url || '',
       post.title,
       post.memo,
       post.category,
@@ -268,7 +268,7 @@ export class DatabaseService {
             post.pub_date,
             post.push_date || null,
           ];
-          if (hasSourceUrl) values.splice(1, 0, post.source_url || 'https://sb.sb/');
+          if (hasSourceUrl) values.splice(1, 0, post.source_url || '');
           stmt.run(...values);
           insertedCount++;
         } catch (error) {
@@ -326,7 +326,7 @@ export class DatabaseService {
     if (!this.hasSourceUrlColumn()) return null;
     return this.db.query(`
       SELECT * FROM posts
-      WHERE title = ? AND (source_url = 'https://sb.sb/' OR source_url = 'https://sb.sb')
+      WHERE title = ? AND (source_url IS NULL OR trim(source_url) = '')
       ORDER BY id DESC LIMIT 1
     `).get(title) as Post | null;
   }

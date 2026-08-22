@@ -328,9 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
     el.innerHTML = `
       <div class="post-header">
         <h3 class="post-title">
-          <a href="${escapeHtml(post.source_url || 'https://sb.sb/') }" target="_blank" rel="noopener">
-            ${escapeHtml(post.title)}
-          </a>
+          ${post.source_url ? `<a href="${escapeHtml(post.source_url)}" target="_blank" rel="noopener">${escapeHtml(post.title)}</a>` : escapeHtml(post.title)}
         </h3>
         <span class="post-category ${isCategoryMatched ? 'highlight' : ''}">${escapeHtml(getCategoryName(post.category))}</span>
       </div>

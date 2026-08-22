@@ -36,6 +36,7 @@ export class DatabaseMigrator {
         '003_add_telegram_mode.sql',
         '004_multi_user_telegram.sql',
         '005_add_source_url.sql',
+        '006_clear_homepage_source_urls.sql',
       ];
 
       for (const filename of migrationFiles) {

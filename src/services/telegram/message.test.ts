@@ -13,6 +13,12 @@ const post: Post = {
 };
 
 describe('Telegram post message formatting', () => {
+  it('keeps the real RSS article URL in the Telegram message', () => {
+    const message = buildTelegramPostMessage({ ...post, source_url: 'https://sb.sb/t/556/' }, { keyword1: '家宽' });
+    expect(message.postUrl).toBe('https://sb.sb/t/556/');
+    expect(message.text).toContain('https://sb.sb/t/556/');
+  });
+
   it('escapes HTML supplied by RSS content', () => {
     expect(escapeTelegramHtml('<b>Tom & "Jerry"</b>'))
       .toBe('&lt;b&gt;Tom &amp; &quot;Jerry&quot;&lt;/b&gt;');

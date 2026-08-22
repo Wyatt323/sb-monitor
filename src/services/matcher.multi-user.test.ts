@@ -27,7 +27,7 @@ function createService(): DatabaseService {
       id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER NOT NULL, title TEXT NOT NULL,
       memo TEXT NOT NULL, category TEXT NOT NULL, creator TEXT NOT NULL,
       push_status INTEGER DEFAULT 0, sub_id INTEGER, pub_date TEXT NOT NULL,
-      push_date TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP
+      push_date TEXT, source_url TEXT NOT NULL DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
     CREATE TABLE post_deliveries (
       id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, chat_id TEXT, sub_id INTEGER,

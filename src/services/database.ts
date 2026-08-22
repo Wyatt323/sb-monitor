@@ -746,6 +746,7 @@ export class DatabaseService {
           'id', p.id, 'post_id', p.post_id, 'title', p.title, 'memo', p.memo,
           'category', p.category, 'creator', p.creator, 'push_status', p.push_status,
           'sub_id', p.sub_id, 'pub_date', p.pub_date, 'push_date', p.push_date,
+          'source_url', p.source_url,
           'created_at', p.created_at
         ) AS post_json,
         json_object(

@@ -89,7 +89,7 @@ Authorization: Bearer <token>
     "bound_user_username": "johndoe",
     "stop_push": 0,
     "only_title": 0,
-    "rss_url": "https://rss.nodeseek.com/",
+    "rss_url": "https://sb.sb/your-feed.xml",
     "rss_interval_seconds": 60,
     "rss_proxy": null,
     "created_at": "2024-01-01T00:00:00.000Z",
@@ -108,7 +108,7 @@ Content-Type: application/json
   "chat_id": "987654321",
   "stop_push": 0,
   "only_title": 1,
-  "rss_url": "https://rss.nodeseek.com/",
+  "rss_url": "https://sb.sb/your-feed.xml",
   "rss_interval_seconds": 60,
   "rss_proxy": "http://127.0.0.1:7890"
 }
@@ -315,7 +315,7 @@ Authorization: Bearer <token>
 {
   "success": true,
   "data": {
-    "rss_url": "https://rss.nodeseek.com/",
+    "rss_url": "https://sb.sb/your-feed.xml",
     "rss_interval_seconds": 60,
     "rss_proxy": ""
   }
@@ -329,7 +329,7 @@ Authorization: Bearer <token>
 Content-Type: application/json
 
 {
-  "rss_url": "https://rss.nodeseek.com/",
+  "rss_url": "https://sb.sb/your-feed.xml",
   "rss_interval_seconds": 60,
   "rss_proxy": "http://127.0.0.1:7890"
 }
@@ -347,7 +347,7 @@ Authorization: Bearer <token>
 Content-Type: application/json
 
 {
-  "rss_url": "https://rss.nodeseek.com/"
+  "rss_url": "https://sb.sb/your-feed.xml"
 }
 ```
 

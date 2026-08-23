@@ -2,7 +2,7 @@
 
 ## Overview
 
-SB Monitor Docker is a Bun + Hono.js + SQLite RSS monitoring and Telegram push notification system for the NodeSeek community forum. Single fullstack application (not a monorepo).
+SB Monitor Docker is a Bun + Hono.js + SQLite RSS monitoring and Telegram push notification system for sb.sb. Single fullstack application (not a monorepo).
 
 ## Runtime
 
@@ -101,8 +101,8 @@ src/
 Key variables in `.env`:
 - `PORT=3010` - Server port
 - `HOST=0.0.0.0` - Bind address
-- `DATABASE_PATH=./data/nodeseeker.db` - SQLite location
-- `RSS_URL=https://rss.nodeseek.com/` - RSS source
+- `DATABASE_PATH=./data/sb-monitor.db` - SQLite location
+- RSS URL is configured in the Web console - RSS source
 - `TELEGRAM_BOT_TOKEN` - Optional bot token
 - `LOG_LEVEL=info` - Logging verbosity
 
@@ -117,7 +117,7 @@ Key variables in `.env`:
 ## Caveats
 
 - Always use `bun install` (not npm) - project has both lockfiles
-- Database is SQLite at `./data/nodeseeker.db`
+- Database is SQLite at `./data/sb-monitor.db`
 - Restart dev server after `bun install` (hot reload doesn't catch new deps)
 - RSS cron fetches every minute automatically in dev mode
 - Telegram Bot Token is optional for basic dev usage

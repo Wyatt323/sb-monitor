@@ -1,88 +1,156 @@
-# CI/CD 配置说明
+# CI/CD 与镜像发布
 
-## GitHub Actions 工作流
+SB Monitor 的 GitHub Actions 工作流位于：
 
-本项目使用 GitHub Actions 进行自动化构建和部署，配置文件位于 `.github/workflows/docker-build.yml`。
-
-### 🚀 触发条件
-
-工作流在以下情况下自动触发：
-
-- **推送到主分支**: `main`, `develop`
-- **创建标签**: `v*` (如 v1.0.0, v2.1.3)
-- **Pull Request**: 向 `main` 分支提交 PR
-
-### 🔄 工作流程
-
-1. **代码检出和环境准备**
-   - 检出代码
-   - 设置 Bun 运行时环境
-   - 缓存依赖以加速构建
-
-2. **代码质量检查**
-   - 安装项目依赖
-   - 运行测试套件
-   - 构建应用程序
-
-3. **Docker 镜像构建**
-   - 多平台构建 (linux/amd64, linux/arm64)
-   - 自动标签管理
-   - 推送到 GitHub Container Registry
-
-4. **安全扫描**
-   - 使用 Trivy 进行漏洞扫描
-   - 结果上传到 GitHub Security 面板
-
-### 🏷️ 镜像标签策略
-
-- `main` 分支 → `latest` 标签
-- `develop` 分支 → `develop` 标签
-- 版本标签 → 对应版本号 (v1.0.0 → 1.0.0, 1.0, 1)
-- Pull Request → `pr-{number}` 标签
-
-### 📦 镜像仓库
-
-镜像推送到 GitHub Container Registry:
-```
-ghcr.io/{username}/{repository}:latest
+```text
+.github/workflows/docker-build.yml
 ```
 
-### 🔧 本地使用
+## 工作流触发
+
+当前工作流支持：
+
+- Pull Request：执行测试和构建检查，不推送镜像。
+- 推送到 `main`：执行测试、构建并发布镜像。
+- 推送 `v*` 标签：构建版本镜像并发布。
+- 手动 `workflow_dispatch`：从 GitHub Actions 页面手动运行。
+
+## 构建步骤
+
+工作流按以下顺序执行：
+
+1. 检出 GitHub 仓库。
+2. 安装 Bun 1.3.14。
+3. 使用 `bun install --frozen-lockfile` 安装依赖。
+4. 执行 `bun test`。
+5. 执行 `bun run build`。
+6. 设置 Docker Buildx 和 QEMU。
+7. 登录 Docker Hub。
+8. 构建 `linux/amd64` 和 `linux/arm64`。
+9. 推送 Docker Hub 镜像。
+
+测试或构建失败时不会发布镜像。
+
+## Docker Hub Secrets
+
+在 GitHub 仓库打开：
+
+```text
+Settings -> Secrets and variables -> Actions
+```
+
+添加：
+
+| Secret | 说明 |
+|---|---|
+| `DOCKERHUB_USERNAME` | Docker Hub 用户名 |
+| `DOCKERHUB_TOKEN` | Docker Hub Access Token |
+
+不要把 Docker Hub 密码、Bot Token、RSS 代理账号密码写入仓库。
+
+## 镜像地址
+
+当前镜像：
+
+```text
+wyatt323/sb-monitor:latest
+```
+
+Docker Hub：
+
+```text
+https://hub.docker.com/r/wyatt323/sb-monitor
+```
+
+## 标签策略
+
+- `main`：`latest` 和 `sha-*`。
+- `v1.2.3`：`1.2.3`、`1.2` 等版本标签，具体以 metadata action 输出为准。
+- Pull Request：只验证，不发布生产镜像。
+
+## 本地构建
 
 ```bash
-# 拉取最新镜像
-docker pull ghcr.io/{username}/sb-monitor-docker:latest
-
-# 运行容器
-docker run -d \
-  --name sb-monitor \
-  -p 3010:3010 \
-  -v ./data:/app/data \
-  -e JWT_SECRET=your-secret-key \
-  ghcr.io/{username}/sb-monitor-docker:latest
+bun install --frozen-lockfile
+bun test
+bun run build
+docker build -t wyatt323/sb-monitor:latest .
 ```
 
-### ⚡ 性能优化
+## 本地推送
 
-- **依赖缓存**: Bun 依赖和 Docker 层缓存
-- **多阶段构建**: 优化镜像大小
-- **并行构建**: 多平台同时构建
+```bash
+docker login
+docker push wyatt323/sb-monitor:latest
+```
 
-### 🛡️ 安全特性
+建议使用 Docker Hub Access Token 而不是账号密码。
 
-- **权限控制**: 最小化 GitHub Token 权限
-- **漏洞扫描**: 自动检测安全问题
-- **非 root 用户**: 容器内使用非特权用户运行
+## 发布后验证
 
-### 📋 环境变量
+```bash
+docker pull wyatt323/sb-monitor:latest
+docker image inspect wyatt323/sb-monitor:latest \
+  --format '{{index .RepoDigests 0}}'
+```
 
-CI/CD 过程中需要的环境变量：
+启动验证容器：
 
-- `GITHUB_TOKEN`: GitHub 自动提供，用于推送镜像
-- `JWT_SECRET`: 运行时需要，在部署时设置
+```bash
+docker run -d --rm \
+  --name sb-monitor-check \
+  -p 33010:3010 \
+  wyatt323/sb-monitor:latest
 
-### 🔍 监控和日志
+curl http://127.0.0.1:33010/health
+docker rm -f sb-monitor-check
+```
 
-- GitHub Actions 提供详细的构建日志
-- 安全扫描结果在 Security 标签页查看
-- 镜像信息在 Packages 页面管理
+## 服务器升级
+
+```bash
+cd /root/sb-monitor
+docker compose pull
+docker compose up -d
+docker compose ps
+curl http://127.0.0.1:3010/health
+```
+
+## 回滚
+
+如果使用版本标签：
+
+```bash
+SB_MONITOR_IMAGE=wyatt323/sb-monitor:previous-tag docker compose up -d
+```
+
+回滚应用版本前必须确认数据库迁移兼容性。生产环境建议升级前备份 `data/`。
+
+## GitHub Actions 排查
+
+查看最近运行：
+
+```bash
+gh run list --repo Wyatt323/sb-monitor --limit 10
+```
+
+查看失败日志：
+
+```bash
+gh run view RUN_ID --repo Wyatt323/sb-monitor --log-failed
+```
+
+常见问题：
+
+- `DOCKERHUB_TOKEN` 缺失或过期：重新生成 Access Token 并更新 Secret。
+- Docker Hub 仓库权限不足：确认账号有权推送 `wyatt323/sb-monitor`。
+- Bun lockfile 不一致：本地运行 `bun install` 后提交 `bun.lock`。
+- 测试失败：先在本地运行 `bun test`。
+- Docker build 失败：本地运行 `docker build -t sb-monitor-check .`。
+
+## 发布安全
+
+- Actions 只申请必要的 `contents: read` 权限。
+- 运行时数据库通过 Compose volume 持久化，不打包进镜像。
+- `.env`、数据库和日志不提交到 Git。
+- Bot Token、管理员 Session ID 和 Webhook Secret 不能出现在 issue、日志或 README 示例中。
